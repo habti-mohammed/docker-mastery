@@ -1,0 +1,8 @@
+services:
+  backend:
+    build: .
+    image: my-node-app:1.0
+    container_name: node-backend
+    ports:
+      - "8083:3000"
+    restart: unless-stopped

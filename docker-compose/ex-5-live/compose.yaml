@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: .
+    image: devops-live-app:1.0
+    ports:
+      - "8087:3000"
+    restart: unless-stopped
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: node --watch app.js

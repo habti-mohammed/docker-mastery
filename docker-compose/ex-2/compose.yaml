@@ -1,0 +1,12 @@
+services:
+  web-1:
+    image: nginx:alpine
+    container_name: nginx-v1
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+  web-2:
+    image: nginx:alpine
+    container_name: nginx-v2
+    ports:
+      - "8082:80"

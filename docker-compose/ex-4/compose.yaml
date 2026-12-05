@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: .
+    image: devops-env-app:1.0
+    container_name: env-backend
+    ports:
+      - "${BACKEND_PORT}:3000"
+    restart: unless-stopped
+    env_file: 
+      - .env
+    # environment:
+    #  APP_NAME: ${APP_NAME}
+    #  APP_VERSION: ${APP_VERSION}
+    #  NODE_ENV: ${NODE_ENV}
+
