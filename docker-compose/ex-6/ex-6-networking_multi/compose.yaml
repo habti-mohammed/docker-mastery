@@ -1,0 +1,30 @@
+networks:
+  frontend-network:
+    driver: bridge
+  backend-network:
+    driver: bridge
+
+services:
+  frontend:
+    image: nginx:alpine
+    container_name: network-frontend
+    ports:
+      - "8089:80"
+    restart: unless-stopped
+    networks:
+      - frontend-network
+
+  backend:
+    image: alpine:3.22
+    container_name: network-backend
+    command: sleep infinity
+    restart: unless-stopped
+    networks:
+      - frontend-network
+      - backend-network
+  
+  database:
+    image: nginx:alpine
+    container_name: network-database
+    networks:
+      - backend-network

@@ -1,0 +1,23 @@
+networks:
+  app-network:
+    driver: bridge
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: network-web
+    ports:
+      - "8089:80"
+    restart: unless-stopped
+    networks:
+      - app-network
+  
+  client:
+    image: alpine:3.22
+    container_name: network-client
+    command: sleep infinity
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  
